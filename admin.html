@@ -106,6 +106,8 @@ td,th{padding:10px;border-bottom:1px solid #393c45;text-align:left;font-size:12p
 </div>
 <div class="card">
 <h3>Services catalogue</h3>
+<button type="button" id="syncTextSmsBtn">Sync TextSMS services</button>
+<div id="syncTextSmsMsg" class="notice hidden"></div>
 <input id="serviceSearch" placeholder="Search services">
 <div class="tablewrap">
 <table>
@@ -494,7 +496,24 @@ async function loadSms(){
  <td>${esc(x.message_text)}</td><td>${date(x.received_at)}</td></tr>`
  ).join('')||'<tr><td colspan="4">No SMS messages found.</td></tr>';
 }
+document.getElementById('syncTextSmsBtn').addEventListener('click', async function(){
+  const msg = document.getElementById('syncTextSmsMsg');
+  msg.classList.remove('hidden');
+  msg.textContent = 'Syncing TextSMS services...';
 
+  try {
+    const { data, error } = await db.functions.invoke('sync-textsms-services', {
+      body: {}
+    });
+
+    if (error) throw error;
+
+    msg.textContent = data?.message || 'Sync completed successfully.';
+    await loadServices();
+  } catch (error) {
+    msg.textContent = 'Sync failed: ' + error.message;
+  }
+});
 })();
 </script>
 </body>
