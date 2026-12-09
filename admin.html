@@ -1,182 +1,337 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c0d11">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Splendourlogs Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#0c0d11;--panel:#15171e;--line:#292c36;--muted:#969baa;--gold:#d7ad63;--white:#f5f2eb;--green:#69c69a;--red:#e58b8b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px/1.5 system-ui,-apple-system,sans-serif}
-.wrap{max-width:1250px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0 18px;gap:12px}
-.brand{font-size:19px;font-weight:850;letter-spacing:.4px}.brand span{color:var(--gold)}.tag,.muted,small{color:var(--muted)}.tag{font-size:11px;letter-spacing:1px}
-.login,.panel,.stat,.side{background:var(--panel);border:1px solid var(--line);border-radius:14px}.login{max-width:420px;margin:8vh auto;padding:24px}
-.login h1{margin:0;font-size:25px}.login p{color:var(--muted)}label{display:block;margin:12px 0 6px;color:#d7d8df;font-size:13px}
-input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#0e1016;color:white;font:inherit}
-textarea{min-height:90px;resize:vertical}button{padding:10px 14px;border:0;border-radius:9px;background:var(--gold);color:#17130c;font-weight:750;cursor:pointer;font:inherit}
-button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#292c36;color:white}.danger{background:#593033;color:#ffe0e0}.hidden{display:none!important}
-.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:17px;margin-top:20px}.side{padding:9px;height:max-content;position:sticky;top:12px}
-.side button{display:block;width:100%;text-align:left;background:transparent;color:#ddd;margin:2px 0;padding:10px}.side button.active{background:#29251d;color:var(--gold)}
-.main h1{font-size:25px;margin:0}.mainhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:17px 0}.stat{padding:14px}.stat strong{display:block;font-size:23px;margin-top:5px}
-.panel{padding:16px;margin-bottom:14px}.panel h2{font-size:17px;margin:0 0 10px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top;max-width:280px;overflow-wrap:anywhere}th{color:var(--muted);font-weight:600}
-.section{display:none}.section.show{display:block}.message{margin:12px 0;padding:10px;border-radius:8px;background:#20232b;color:#ddd;white-space:pre-wrap}.message.error{background:#3b2528;color:#ffd7d7}
-.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.actions button{font-size:12px;padding:8px 10px}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#29251d;color:#e8d3a9;font-size:11px}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.formgrid .wide{grid-column:1/-1}.search{max-width:300px}.empty{padding:18px;color:var(--muted);text-align:center}
-.foot{text-align:center;color:var(--muted);font-size:11px;margin:25px 0}
-@media(max-width:760px){.wrap{padding:12px}.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.side button{font-size:12px;padding:9px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mainhead{align-items:flex-start;flex-direction:column}.search{max-width:none}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.tag{display:none}}
+*{box-sizing:border-box}
+body{margin:0;background:#0d0e12;color:#f5f2eb;font:14px Arial,sans-serif}
+header{padding:20px;border-bottom:1px solid #30323b;font-size:21px;font-weight:bold}
+header span{color:#d7ad63}
+main{max-width:1200px;margin:auto;padding:18px}
+.card,.login,.nav{background:#171920;border:1px solid #30323b;border-radius:12px;padding:16px;margin-bottom:15px}
+.login{max-width:420px;margin:70px auto}
+input,textarea,select{width:100%;padding:11px;margin:5px 0 12px;background:#101117;color:white;border:1px solid #393b45;border-radius:7px}
+textarea{min-height:75px}
+button{background:#d7ad63;color:#17130c;border:0;border-radius:7px;padding:10px 14px;font-weight:bold;margin:3px;cursor:pointer}
+.secondary{background:#30323b;color:white}
+.danger{background:#693337;color:white}
+.hidden{display:none!important}
+.layout{display:grid;grid-template-columns:190px 1fr;gap:15px}
+.nav button{display:block;width:100%;text-align:left;background:transparent;color:white}
+.nav button.active{color:#d7ad63;background:#30303a}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#20232b;border-radius:8px;padding:14px}
+.stat strong{display:block;font-size:23px;margin-top:8px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #30323b;font-size:12px;overflow-wrap:anywhere}
+th{color:#aaa}
+.tablewrap{overflow-x:auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+label{display:block;color:#ccc}
+.notice{padding:10px;background:#252832;border-radius:7px;margin:10px 0;white-space:pre-wrap}
+.error{background:#49282c}
+.muted{color:#aaa}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:1fr 1fr}.nav button{font-size:12px}.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
-<body><div class="wrap">
-<header class="top"><div class="brand">SPLENDOUR<span>LOGS</span></div><div class="tag">PRIVATE ADMIN AREA</div></header>
-
-<section class="login" id="login">
-<h1>Admin sign in</h1><p>Sign in with the administrator account registered in Supabase.</p>
-<label for="email">Admin email</label><input id="email" type="email" autocomplete="username" placeholder="Your admin email">
-<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password">
-<button id="loginBtn" style="width:100%;margin-top:16px">Sign in</button><div id="loginMessage" class="message hidden"></div>
+<body>
+<header>SPLENDOUR<span>LOGS</span> <small class="muted">ADMIN</small></header>
+<main>
+<section id="login" class="login">
+<h2>Admin sign in</h2>
+<label>Email</label><input id="email" type="email" placeholder="Admin email">
+<label>Password</label><input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Sign in</button>
+<div id="loginMsg" class="notice hidden"></div>
 </section>
 
 <section id="dashboard" class="hidden">
 <div class="layout">
-<nav class="side" aria-label="Admin pages">
-<button class="active" data-tab="overview">Overview</button>
-<button data-tab="services">Services</button>
-<button data-tab="orders">Orders</button>
-<button data-tab="customers">Customers</button>
-<button data-tab="deposits">Wallet deposits</button>
-<button data-tab="reports">Customer reports</button>
-<button data-tab="sms">SMS messages</button>
-<button data-tab="settings">Settings</button>
+<nav class="nav">
+<button class="active" data-page="overview">Overview</button>
+<button data-page="services">Services</button>
+<button data-page="orders">Orders</button>
+<button data-page="customers">Customers</button>
+<button data-page="deposits">Wallet deposits</button>
+<button data-page="reports">Customer reports</button>
+<button data-page="sms">SMS messages</button>
+<button data-page="settings">Settings</button>
+<button id="logoutBtn" class="secondary">Sign out</button>
 </nav>
-<main class="main">
-<div class="mainhead"><div><h1 id="pageTitle">Overview</h1><div class="muted" id="pageSubtitle">Your store activity at a glance.</div></div>
-<div class="actions"><button class="secondary" id="refreshBtn">Refresh page</button><button class="secondary" id="logoutBtn">Sign out</button></div></div>
+<div>
+<div class="row"><h2 id="heading">Overview</h2><button id="refreshBtn" class="secondary">Refresh</button></div>
 
-<section class="section show" id="overview">
-<div class="stats">
-<div class="stat"><small>Services</small><strong id="statServices">—</strong></div>
-<div class="stat"><small>Customers</small><strong id="statCustomers">—</strong></div>
-<div class="stat"><small>Orders</small><strong id="statOrders">—</strong></div>
-<div class="stat"><small>Pending deposits</small><strong id="statDeposits">—</strong></div>
+<section id="overview" class="page active">
+<div class="grid">
+<div class="stat">Services<strong id="nServices">—</strong></div>
+<div class="stat">Customers<strong id="nCustomers">—</strong></div>
+<div class="stat">Orders<strong id="nOrders">—</strong></div>
+<div class="stat">Pending deposits<strong id="nDeposits">—</strong></div>
 </div>
-<div class="panel"><h2>Quick guide</h2><p class="muted">Use the separate pages on the left to manage each part of Splendourlogs. Refresh a page to load the latest database records. If Supabase blocks an action, the exact database error will be shown.</p></div>
-<div class="panel"><h2>Connection</h2><div id="connectionStatus" class="message">Checking admin access…</div></div>
+<div class="card"><h3>Store overview</h3><p class="muted">Manage services, orders, customers, deposits, reports and messages.</p><div id="connection" class="notice">Connected to admin dashboard.</div></div>
 </section>
 
-<section class="section" id="services">
-<div class="panel">
-<h2 id="serviceFormTitle">Add a service</h2>
+<section id="services" class="page">
+<div class="card">
+<h3 id="formHeading">Add a service</h3>
 <form id="serviceForm">
-<input type="hidden" id="serviceId">
-<div class="formgrid">
-<div><label for="serviceName">Service name</label><input id="serviceName" required></div>
-<div><label for="serviceCountry">Country</label><input id="serviceCountry"></div>
-<div><label for="serviceCode">Country code</label><input id="serviceCode" placeholder="e.g. NG"></div>
-<div><label for="serviceProvider">Provider service code</label><input id="serviceProvider"></div>
-<div><label for="servicePrice">Price (NGN)</label><input id="servicePrice" type="number" min="0" step="0.01" required></div>
-<div><label for="serviceStock">Stock quantity</label><input id="serviceStock" type="number" min="0" step="1" value="0"></div>
-<div class="wide"><label for="serviceDescription">Description</label><textarea id="serviceDescription"></textarea></div>
-<div class="wide"><label for="serviceNote">Admin note (private)</label><textarea id="serviceNote"></textarea></div>
-</div><div class="actions" style="margin-top:12px"><button id="serviceSave" type="submit">Save service</button><button class="secondary" id="serviceCancel" type="button">Clear form</button></div>
-<div id="serviceMessage" class="message hidden"></div>
-</form></div>
-<div class="panel"><div class="mainhead"><h2>All services</h2><input class="search" id="serviceSearch" placeholder="Search services"></div>
-<div class="tablewrap"><table><thead><tr><th>Name</th><th>Country</th><th>Price</th><th>Stock</th><th>Provider code</th><th>Actions</th></tr></thead><tbody id="serviceRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></div>
+<input type="hidden" id="sid">
+<label>Service name</label><input id="sname" required>
+<label>Country name</label><input id="scountry">
+<label>Country code</label><input id="scode">
+<label>Provider service code</label><input id="sprovider">
+<label>Price (NGN)</label><input id="sprice" type="number" min="0" step="0.01" required>
+<label>Stock quantity</label><input id="sstock" type="number" min="0" step="1" value="0">
+<label>Description</label><textarea id="sdescription"></textarea>
+<label>Admin note</label><textarea id="snote"></textarea>
+<button type="submit">Save service</button><button type="button" class="secondary" id="clearService">Clear</button>
+</form>
+<div id="serviceMsg" class="notice hidden"></div>
+</div>
+<div class="card">
+<div class="row"><h3>Services catalogue</h3><input id="serviceSearch" placeholder="Search services" style="max-width:220px"></div>
+<div class="tablewrap"><table><thead><tr><th>Name</th><th>Country</th><th>Price</th><th>Stock</th><th>Provider code</th><th>Actions</th></tr></thead><tbody id="serviceRows"></tbody></table></div>
+<div id="serviceError" class="notice hidden"></div>
+</div>
 </section>
 
-<section class="section" id="orders"><div class="panel"><div class="mainhead"><h2>Number orders</h2><input class="search" id="orderSearch" placeholder="Search orders"></div>
-<p class="muted">This page displays saved order records. It does not change supplier or customer order status.</p>
-<div class="tablewrap"><table><thead><tr><th>Date</th><th>Order ID</th><th>Customer ID</th><th>Service ID</th><th>Phone number</th><th>Amount</th><th>Status</th></tr></thead><tbody id="orderRows"><tr><td colspan="7">Loading…</td></tr></tbody></table></div></div></section>
-
-<section class="section" id="customers"><div class="panel"><div class="mainhead"><h2>Customer accounts</h2><input class="search" id="customerSearch" placeholder="Search email or name"></div>
-<div class="tablewrap"><table><thead><tr><th>Display name</th><th>Email</th><th>Role</th><th>Wallet balance</th><th>Joined</th></tr></thead><tbody id="customerRows"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></div></section>
-
-<section class="section" id="deposits"><div class="panel"><h2>Wallet deposits</h2><p class="muted">Confirm the transfer in your Moniepoint account before approving. Approval credits the customer wallet once.</p>
-<div id="depositMessage" class="message hidden"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Customer ID</th><th>Amount</th><th>Reference</th><th>Proof</th><th>Status / action</th></tr></thead><tbody id="depositRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></div></section>
-
-<section class="section" id="reports"><div class="panel"><div class="mainhead"><h2>Customer reports</h2><input class="search" id="reportSearch" placeholder="Search reports"></div>
-<div class="tablewrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Title / page</th><th>Description</th><th>Status</th><th>Admin reply</th><th>Action</th></tr></thead><tbody id="reportRows"><tr><td colspan="7">Loading…</td></tr></tbody></table></div></div></section>
-
-<section class="section" id="sms"><div class="panel"><div class="mainhead"><h2>Received SMS messages</h2><input class="search" id="smsSearch" placeholder="Search messages"></div>
-<p class="muted">Read-only message history linked to order IDs.</p>
-<div class="tablewrap"><table><thead><tr><th>Received</th><th>Order ID</th><th>Sender</th><th>Message</th></tr></thead><tbody id="smsRows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></div></section>
-
-<section class="section" id="settings">
-<div class="panel"><h2>Administrator account</h2><p id="adminEmail" class="muted">—</p><p class="muted">Admin access is verified against the <code>admin_users</code> table.</p></div>
-<div class="panel"><h2>Payment instructions</h2><p class="muted">Before customers transfer money, ensure the correct store bank details and payment instructions are shown on the customer website. These settings are not saved in a database table yet.</p><p class="muted">For safety, bank details are not editable from this page until a secure settings table is configured.</p></div>
-<div class="panel"><h2>Database tables used</h2><p class="muted">services · number_orders · profiles · payment_requests · issue_reports · sms_messages · admin_users</p></div>
-<div id="settingsMessage" class="message">Settings page loaded. No persistent settings table has been configured.</div>
+<section id="orders" class="page">
+<div class="card"><h3>Customer orders</h3><div class="tablewrap"><table><thead><tr><th>Order ID</th><th>Customer ID</th><th>Service ID</th><th>Phone</th><th>Amount</th><th>Status</th></tr></thead><tbody id="orderRows"></tbody></table></div><div id="orderError" class="notice hidden"></div></div>
 </section>
-</main></div></section>
-<div class="foot">Splendourlogs · Private administration</div></div>
+
+<section id="customers" class="page">
+<div class="card"><h3>Customer accounts</h3><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Wallet</th><th>Joined</th></tr></thead><tbody id="customerRows"></tbody></table></div><div id="customerError" class="notice hidden"></div></div>
+</section>
+
+<section id="deposits" class="page">
+<div class="card"><h3>Wallet deposit requests</h3><p class="muted">Verify each transfer before approving it.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Amount</th><th>Reference</th><th>Proof</th><th>Status/action</th></tr></thead><tbody id="depositRows"></tbody></table></div><div id="depositMsg" class="notice hidden"></div></div>
+</section>
+
+<section id="reports" class="page">
+<div class="card"><h3>Customer reports</h3><div class="tablewrap"><table><thead><tr><th>Customer</th><th>Title</th><th>Page</th><th>Description</th><th>Status</th><th>Reply</th><th>Action</th></tr></thead><tbody id="reportRows"></tbody></table></div><div id="reportError" class="notice hidden"></div></div>
+</section>
+
+<section id="sms" class="page">
+<div class="card"><h3>Received SMS messages</h3><div class="tablewrap"><table><thead><tr><th>Order ID</th><th>Sender</th><th>Message</th><th>Received</th></tr></thead><tbody id="smsRows"></tbody></table></div><div id="smsError" class="notice hidden"></div></div>
+</section>
+
+<section id="settings" class="page">
+<div class="card"><h3>Administrator account</h3><p id="adminEmail" class="muted"></p><p class="muted">Access is checked using the admin_users table.</p></div>
+<div class="card"><h3>API connection</h3><p class="muted">The number supplier API has not yet been connected. Supplier credentials must be stored securely, not in this public HTML file.</p></div>
+</section>
+</div>
+</div>
+</section>
+</main>
 
 <script>
-const SUPABASE_URL='https://unokdjskbsknthxpnxta.supabase.co';
-const SUPABASE_KEY='sb_publishable_-PzxbZKVNbNPXdac9XHO6A_l-eNs2fl';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const URL='https://unokdjskbsknthxpnxta.supabase.co';
+const KEY='sb_publishable_-PzxbZKVNbNPXdac9XHO6A_l-eNs2fl';
+const db=window.supabase.createClient(URL,KEY);
 const $=id=>document.getElementById(id);
-let cache={services:[],orders:[],customers:[],deposits:[],reports:[],sms:[]};
-const titles={overview:['Overview','Your store activity at a glance.'],services:['Services','Create and maintain the service catalogue.'],orders:['Orders','Review customer number orders.'],customers:['Customers','View registered customer accounts.'],deposits:['Wallet deposits','Review and approve verified transfers.'],reports:['Customer reports','Review customer issues and reply.'],sms:['SMS messages','Review messages received for customer orders.'],settings:['Settings','Administrator and store configuration.']};
+let services=[];
+
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function money(v){return '₦'+Number(v||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function msg(id,s,error=false){const e=$(id);e.textContent=s;e.classList.remove('hidden','error');if(error)e.classList.add('error')}
-function hideMsg(id){$(id).classList.add('hidden')}
+function money(v){return '₦'+Number(v||0).toLocaleString('en-NG',{minimumFractionDigits:2})}
+function notice(id,t,error=false){$(id).textContent=t;$(id).classList.remove('hidden');$(id).classList.toggle('error',error)}
 function date(v){return v?new Date(v).toLocaleString():'—'}
-async function verifyAdmin(){const {data:{user}}=await db.auth.getUser();if(!user)return false;const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(error)throw error;return !!data}
-function showTab(id){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('show',s.id===id));$('pageTitle').textContent=titles[id][0];$('pageSubtitle').textContent=titles[id][1];loadTab(id).catch(e=>pageError(id,e))}
-function pageError(id,e){const target={services:'serviceMessage',deposits:'depositMessage',overview:'connectionStatus'}[id];if(target)msg(target,'Database error: '+e.message,true);else alert('Could not load '+titles[id][0]+': '+e.message)}
-async function loadTab(id){if(id==='overview')return loadOverview();if(id==='services')return loadServices();if(id==='orders')return loadOrders();if(id==='customers')return loadCustomers();if(id==='deposits')return loadDeposits();if(id==='reports')return loadReports();if(id==='sms')return loadSms()}
-async function loadOverview(){
- const results=await Promise.all([
- db.from('services').select('id',{count:'exact',head:true}),
- db.from('profiles').select('id',{count:'exact',head:true}),
- db.from('number_orders').select('id',{count:'exact',head:true}),
- db.from('payment_requests').select('id',{count:'exact',head:true}).eq('status','pending')
- ]);
- const failed=results.find(x=>x.error);if(failed)throw failed.error;
- $('statServices').textContent=results[0].count??0;$('statCustomers').textContent=results[1].count??0;$('statOrders').textContent=results[2].count??0;$('statDeposits').textContent=results[3].count??0;
- msg('connectionStatus','Admin session verified. Database summary refreshed.');
+
+async function checkAdmin(){
+ const {data:{user},error}=await db.auth.getUser();
+ if(error)throw error;
+ if(!user)return false;
+ const result=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+ if(result.error)throw result.error;
+ if(result.data)$('adminEmail').textContent=user.email;
+ return !!result.data;
 }
+
+async function start(){
+ const allowed=await checkAdmin();
+ if(!allowed)throw new Error('This account is not registered in admin_users.');
+ $('login').classList.add('hidden');
+ $('dashboard').classList.remove('hidden');
+ await loadOverview();
+}
+
+$('loginBtn').onclick=async()=>{
+ $('loginBtn').disabled=true;
+ try{
+  const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  if(error)throw error;
+  await start();
+ }catch(e){notice('loginMsg',e.message,true)}
+ finally{$('loginBtn').disabled=false}
+};
+
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
+
+const pageNames={overview:'Overview',services:'Services',orders:'Orders',customers:'Customers',deposits:'Wallet deposits',reports:'Customer reports',sms:'SMS messages',settings:'Settings'};
+
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=async()=>{
+ document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));
+ $('heading').textContent=pageNames[b.dataset.page];
+ await loadPage(b.dataset.page);
+});
+
+$('refreshBtn').onclick=async()=>{
+ const active=document.querySelector('.page.active');
+ if(active)await loadPage(active.id);
+};
+
+async function loadPage(page){
+ try{
+  if(page==='overview')await loadOverview();
+  if(page==='services')await loadServices();
+  if(page==='orders')await loadOrders();
+  if(page==='customers')await loadCustomers();
+  if(page==='deposits')await loadDeposits();
+  if(page==='reports')await loadReports();
+  if(page==='sms')await loadSms();
+ }catch(e){
+  const target={services:'serviceError',orders:'orderError',customers:'customerError',deposits:'depositMsg',reports:'reportError',sms:'smsError'}[page]||'connection';
+  notice(target,'Database error: '+e.message,true);
+ }
+}
+
+async function loadOverview(){
+ const r=await Promise.all([
+  db.from('services').select('id',{count:'exact',head:true}),
+  db.from('profiles').select('id',{count:'exact',head:true}),
+  db.from('number_orders').select('id',{count:'exact',head:true}),
+  db.from('payment_requests').select('id',{count:'exact',head:true}).eq('status','pending')
+ ]);
+ const bad=r.find(x=>x.error);if(bad)throw bad.error;
+ $('nServices').textContent=r[0].count??0;
+ $('nCustomers').textContent=r[1].count??0;
+ $('nOrders').textContent=r[2].count??0;
+ $('nDeposits').textContent=r[3].count??0;
+}
+
 async function loadServices(){
  const {data,error}=await db.from('services').select('id,name,country_name,country_code,provider_service_cr,description,price_ngn,stock_quantity,admin_note').order('name');
- if(error)throw error;cache.services=data||[];renderServices();
+ if(error)throw error;
+ services=data||[];
+ renderServices();
 }
-function renderServices(){const q=$('serviceSearch').value.toLowerCase();const rows=cache.services.filter(x=>[x.name,x.country_name,x.country_code,x.provider_service_cr].join(' ').toLowerCase().includes(q));$('serviceRows').innerHTML=rows.length?rows.map(s=>`<tr><td><b>${esc(s.name)}</b><br><small>${esc(s.description||'')}</small></td><td>${esc(s.country_name)} (${esc(s.country_code)})</td><td>${money(s.price_ngn)}</td><td>${esc(s.stock_quantity)}</td><td>${esc(s.provider_service_cr)}</td><td><div class="actions"><button data-edit-service="${esc(s.id)}">Edit</button><button class="danger" data-delete-service="${esc(s.id)}">Delete</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No services found.</td></tr>';
- $('serviceRows').querySelectorAll('[data-edit-service]').forEach(b=>b.onclick=()=>editService(b.dataset.editService));$('serviceRows').querySelectorAll('[data-delete-service]').forEach(b=>b.onclick=()=>deleteService(b.dataset.deleteService))}
-function clearServiceForm(){$('serviceForm').reset();$('serviceId').value='';$('serviceStock').value='0';$('serviceFormTitle').textContent='Add a service';$('serviceSave').textContent='Save service';hideMsg('serviceMessage')}
-function editService(id){const s=cache.services.find(x=>x.id===id);if(!s)return;$('serviceId').value=s.id;$('serviceName').value=s.name||'';$('serviceCountry').value=s.country_name||'';$('serviceCode').value=s.country_code||'';$('serviceProvider').value=s.provider_service_cr||'';$('servicePrice').value=s.price_ngn??'';$('serviceStock').value=s.stock_quantity??0;$('serviceDescription').value=s.description||'';$('serviceNote').value=s.admin_note||'';$('serviceFormTitle').textContent='Edit service';$('serviceSave').textContent='Update service';window.scrollTo({top:0,behavior:'smooth'})}
-async function deleteService(id){if(!confirm('Delete this service? This cannot be undone.'))return;const {error}=await db.from('services').delete().eq('id',id);if(error)return msg('serviceMessage','Could not delete service: '+error.message,true);msg('serviceMessage','Service deleted.');await loadServices()}
-$('serviceForm').onsubmit=async e=>{e.preventDefault();const id=$('serviceId').value;const payload={name:$('serviceName').value.trim(),country_name:$('serviceCountry').value.trim()||null,country_code:$('serviceCode').value.trim()||null,provider_service_cr:$('serviceProvider').value.trim()||null,price_ngn:Number($('servicePrice').value),stock_quantity:Number($('serviceStock').value||0),description:$('serviceDescription').value.trim()||null,admin_note:$('serviceNote').value.trim()||null};if(!payload.name||!Number.isFinite(payload.price_ngn)||payload.price_ngn<0||!Number.isInteger(payload.stock_quantity)||payload.stock_quantity<0)return msg('serviceMessage','Check the service name, price and stock quantity.',true);$('serviceSave').disabled=true;try{const result=id?await db.from('services').update(payload).eq('id',id):await db.from('services').insert(payload);if(result.error)throw result.error;msg('serviceMessage',id?'Service updated.':'Service added.');clearServiceForm();await loadServices()}catch(e){msg('serviceMessage','Could not save service: '+e.message,true)}finally{$('serviceSave').disabled=false}};
-$('serviceCancel').onclick=clearServiceForm;$('serviceSearch').oninput=renderServices;
 
-async function loadOrders(){const {data,error}=await db.from('number_orders').select('id,user_id,service_id,supplier_order_id,phone_number,amount_ngn,status').order('id',{ascending:false}).limit(300);if(error)throw error;cache.orders=data||[];renderOrders()}
-function renderOrders(){const q=$('orderSearch').value.toLowerCase();const rows=cache.orders.filter(x=>[x.id,x.user_id,x.service_id,x.phone_number,x.status,x.supplier_order_id].join(' ').toLowerCase().includes(q));$('orderRows').innerHTML=rows.length?rows.map(o=>`<tr><td>—</td><td>${esc(o.id)}</td><td>${esc(o.user_id)}</td><td>${esc(o.service_id)}</td><td>${esc(o.phone_number)}</td><td>${money(o.amount_ngn)}</td><td><span class="pill">${esc(o.status)}</span></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No orders found.</td></tr>'}
-$('orderSearch').oninput=renderOrders;
+function renderServices(){
+ const q=$('serviceSearch').value.toLowerCase();
+ const list=services.filter(s=>(s.name||'').toLowerCase().includes(q)||(s.country_name||'').toLowerCase().includes(q));
+ $('serviceRows').innerHTML=list.length?list.map(s=>`<tr>
+ <td>${esc(s.name)}</td><td>${esc(s.country_name)} (${esc(s.country_code)})</td>
+ <td>${money(s.price_ngn)}</td><td>${esc(s.stock_quantity)}</td>
+ <td>${esc(s.provider_service_cr)}</td>
+ <td><button data-edit="${esc(s.id)}">Edit</button><button class="danger" data-delete="${esc(s.id)}">Delete</button></td></tr>`).join(''):'<tr><td colspan="6">No services found. Add a service using the form above.</td></tr>';
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editService(b.dataset.edit));
+ document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteService(b.dataset.delete));
+}
 
-async function loadCustomers(){const {data,error}=await db.from('profiles').select('id,email,display_name,role,created_at,wallet_balance').order('created_at',{ascending:false}).limit(500);if(error)throw error;cache.customers=data||[];renderCustomers()}
-function renderCustomers(){const q=$('customerSearch').value.toLowerCase();const rows=cache.customers.filter(x=>[x.email,x.display_name,x.role,x.id].join(' ').toLowerCase().includes(q));$('customerRows').innerHTML=rows.length?rows.map(c=>`<tr><td>${esc(c.display_name)}</td><td>${esc(c.email)}</td><td>${esc(c.role)}</td><td>${money(c.wallet_balance)}</td><td>${date(c.created_at)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No customers found.</td></tr>'}
-$('customerSearch').oninput=renderCustomers;
+$('serviceSearch').oninput=renderServices;
 
-async function loadDeposits(){const {data,error}=await db.rpc('admin_get_deposits');if(error)throw error;cache.deposits=data||[];$('statDeposits').textContent=cache.deposits.filter(x=>x.status==='pending').length;renderDeposits()}
-function renderDeposits(){$('depositRows').innerHTML=cache.deposits.length?cache.deposits.map(d=>{const proof=d.proof_url?`<a href="${esc(d.proof_url)}" target="_blank" rel="noopener" style="color:var(--gold)">View proof</a>`:'—';return `<tr><td>${date(d.created_at)}</td><td>${esc(d.user_id)}</td><td>${money(d.amount_ngn)}</td><td>${esc(d.payment_reference)}</td><td>${proof}</td><td><div class="actions"><span class="pill">${esc(d.status)}</span>${d.status==='pending'?`<button data-approve="${esc(d.id)}">Approve</button>`:''}</div></td></tr>`}).join(''):'<tr><td colspan="6" class="empty">No deposit requests found.</td></tr>';$('depositRows').querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>approveDeposit(b.dataset.approve,b))}
-async function approveDeposit(id,b){if(!confirm('Have you confirmed this transfer in your Moniepoint account? Approval credits the customer wallet.'))return;b.disabled=true;b.textContent='Approving…';try{const {data,error}=await db.rpc('admin_approve_deposit',{p_request_id:id});if(error)throw error;msg('depositMessage',data||'Deposit approved.');await loadDeposits()}catch(e){b.disabled=false;b.textContent='Approve';msg('depositMessage','Could not approve: '+e.message,true)}}
+function editService(id){
+ const s=services.find(x=>x.id===id);if(!s)return;
+ $('sid').value=s.id;$('sname').value=s.name||'';
+ $('scountry').value=s.country_name||'';$('scode').value=s.country_code||'';
+ $('sprovider').value=s.provider_service_cr||'';
+ $('sprice').value=s.price_ngn??'';$('sstock').value=s.stock_quantity??0;
+ $('sdescription').value=s.description||'';$('snote').value=s.admin_note||'';
+ $('formHeading').textContent='Edit service';
+ window.scrollTo(0,0);
+}
 
-async function loadReports(){const {data,error}=await db.from('issue_reports').select('id,reported_by,title,description,page_or_feature,status,admin_reply').order('id',{ascending:false}).limit(300);if(error)throw error;cache.reports=data||[];renderReports()}
-function renderReports(){const q=$('reportSearch').value.toLowerCase();const rows=cache.reports.filter(x=>[x.reported_by,x.title,x.description,x.page_or_feature,x.status,x.admin_reply].join(' ').toLowerCase().includes(q));$('reportRows').innerHTML=rows.length?rows.map(r=>`<tr><td>—</td><td>${esc(r.reported_by)}</td><td><b>${esc(r.title)}</b><br>${esc(r.page_or_feature)}</td><td>${esc(r.description)}</td><td><span class="pill">${esc(r.status)}</span></td><td>${esc(r.admin_reply||'—')}</td><td><button data-reply-report="${esc(r.id)}">Reply / update</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No reports found.</td></tr>';$('reportRows').querySelectorAll('[data-reply-report]').forEach(b=>b.onclick=()=>replyReport(b.dataset.replyReport))}
-async function replyReport(id){const r=cache.reports.find(x=>x.id===id);if(!r)return;const reply=prompt('Admin reply (leave blank to keep empty):',r.admin_reply||'');if(reply===null)return;const status=prompt('Enter report status:',r.status||'open');if(status===null)return;const {error}=await db.from('issue_reports').update({admin_reply:reply,status:status.trim()||r.status}).eq('id',id);if(error)return alert('Could not update report: '+error.message);await loadReports();alert('Report updated.')}
-$('reportSearch').oninput=renderReports;
+$('clearService').onclick=()=>{
+ $('serviceForm').reset();$('sid').value='';$('formHeading').textContent='Add a service';
+};
 
-async function loadSms(){const {data,error}=await db.from('sms_messages').select('id,order_id,message_text,sender,received_at').order('received_at',{ascending:false}).limit(500);if(error)throw error;cache.sms=data||[];renderSms()}
-function renderSms(){const q=$('smsSearch').value.toLowerCase();const rows=cache.sms.filter(x=>[x.order_id,x.message_text,x.sender].join(' ').toLowerCase().includes(q));$('smsRows').innerHTML=rows.length?rows.map(s=>`<tr><td>${date(s.received_at)}</td><td>${esc(s.order_id)}</td><td>${esc(s.sender)}</td><td>${esc(s.message_text)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No SMS messages found.</td></tr>'}
-$('smsSearch').oninput=renderSms;
+$('serviceForm').onsubmit=async e=>{
+ e.preventDefault();
+ const id=$('sid').value;
+ const record={
+  name:$('sname').value.trim(),
+  country_name:$('scountry').value.trim(),
+  country_code:$('scode').value.trim(),
+  provider_service_cr:$('sprovider').value.trim(),
+  description:$('sdescription').value.trim(),
+  price_ngn:Number($('sprice').value),
+  stock_quantity:Number($('sstock').value||0),
+  admin_note:$('snote').value.trim()
+ };
+ try{
+  const result=id?await db.from('services').update(record).eq('id',id):await db.from('services').insert(record);
+  if(result.error)throw result.error;
+  notice('serviceMsg',id?'Service updated.':'Service added.');
+  $('serviceForm').reset();$('sid').value='';$('formHeading').textContent='Add a service';
+  await loadServices();await loadOverview();
+ }catch(e){notice('serviceMsg',e.message,true)}
+};
 
-async function openDashboard(){const {data:{user}}=await db.auth.getUser();$('adminEmail').textContent=user?.email||'Signed-in administrator';$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');msg('connectionStatus','Admin session verified.');await loadOverview()}
-$('loginBtn').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||!password)return msg('loginMessage','Enter your email and password.',true);const b=$('loginBtn');b.disabled=true;b.textContent='Signing in…';hideMsg('loginMessage');try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;if(!await verifyAdmin()){await db.auth.signOut();throw new Error('This account is not registered as an administrator.')}await openDashboard()}catch(e){msg('loginMessage',e.message,true)}finally{b.disabled=false;b.textContent='Sign in'}};
-$('logoutBtn').onclick=async()=>{await db.auth.signOut();$('dashboard').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''};
-$('refreshBtn').onclick=()=>{const id=document.querySelector('.side button.active')?.dataset.tab||'overview';loadTab(id).catch(e=>pageError(id,e))};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-(async()=>{const {data:{session}}=await db.auth.getSession();if(session){try{if(await verifyAdmin())await openDashboard();else await db.auth.signOut()}catch(e){await db.auth.signOut()}}})();
+async function deleteService(id){
+ if(!confirm('Delete this service?'))return;
+ const {error}=await db.from('services').delete().eq('id',id);
+ if(error){notice('serviceError',error.message,true);return}
+ await loadServices();await loadOverview();
+}
+
+async function loadOrders(){
+ const {data,error}=await db.from('number_orders').select('id,user_id,service_id,phone_number,amount_ngn,status').order('id',{ascending:false});
+ if(error)throw error;
+ $('orderRows').innerHTML=(data||[]).map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.user_id)}</td><td>${esc(x.service_id)}</td><td>${esc(x.phone_number)}</td><td>${money(x.amount_ngn)}</td><td>${esc(x.status)}</td></tr>`).join('')||'<tr><td colspan="6">No orders found.</td></tr>';
+}
+
+async function loadCustomers(){
+ const {data,error}=await db.from('profiles').select('id,email,display_name,role,wallet_balance,created_at').order('created_at',{ascending:false});
+ if(error)throw error;
+ $('customerRows').innerHTML=(data||[]).map(x=>`<tr><td>${esc(x.display_name)}</td><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td>${money(x.wallet_balance)}</td><td>${date(x.created_at)}</td></tr>`).join('')||'<tr><td colspan="5">No customers found.</td></tr>';
+}
+
+async function loadDeposits(){
+ const {data,error}=await db.rpc('admin_get_deposits');
+ if(error)throw error;
+ $('depositRows').innerHTML=(data||[]).map(x=>`<tr>
+ <td>${date(x.created_at)}</td><td>${esc(x.user_id)}</td><td>${money(x.amount_ngn)}</td>
+ <td>${esc(x.payment_reference)}</td>
+ <td>${x.proof_url?`<a href="${esc(x.proof_url)}" target="_blank" rel="noopener">View proof</a>`:'—'}</td>
+ <td>${esc(x.status)} ${x.status==='pending'?`<button data-approve="${esc(x.id)}">Approve</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6">No deposit requests found.</td></tr>';
+ document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>approveDeposit(b.dataset.approve));
+}
+
+async function approveDeposit(id){
+ if(!confirm('Have you verified the transfer and want to approve this deposit?'))return;
+ const {error}=await db.rpc('admin_approve_deposit',{p_request_id:id});
+ if(error){notice('depositMsg',error.message,true);return}
+ notice('depositMsg','Deposit approved.');
+ await loadDeposits();await loadOverview();
+}
+
+async function loadReports(){
+ const {data,error}=await db.from('issue_reports').select('id,reported_by,title,description,page_or_feature,status,admin_reply').order('id',{ascending:false});
+ if(error)throw error;
+ $('reportRows').innerHTML=(data||[]).map(x=>`<tr>
+ <td>${esc(x.reported_by)}</td><td>${esc(x.title)}</td><td>${esc(x.page_or_feature)}</td>
+ <td>${esc(x.description)}</td><td>${esc(x.status)}</td>
+ <td><textarea id="reply-${esc(x.id)}">${esc(x.admin_reply)}</textarea></td>
+ <td><button data-reply="${esc(x.id)}">Save reply</button></td></tr>`).join('')||'<tr><td colspan="7">No customer reports found.</td></tr>';
+ document.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>saveReply(b.dataset.reply));
+}
+
+async function saveReply(id){
+ const reply=$('reply-'+id).value;
+ const {error}=await db.from('issue_reports').update({admin_reply:reply,status:'answered'}).eq('id',id);
+ if(error){notice('reportError',error.message,true);return}
+ notice('reportError','Reply saved.');
+}
+
+async function loadSms(){
+ const {data,error}=await db.from('sms_messages').select('id,order_id,message_text,sender,received_at').order('received_at',{ascending:false});
+ if(error)throw error;
+ $('smsRows').innerHTML=(data||[]).map(x=>`<tr><td>${esc(x.order_id)}</td><td>${esc(x.sender)}</td><td>${esc(x.message_text)}</td><td>${date(x.received_at)}</td></tr>`).join('')||'<tr><td colspan="4">No SMS messages found.</td></tr>';
+}
 </script>
-</body></html>
+</body>
+</html>
