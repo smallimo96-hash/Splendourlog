@@ -2,44 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131d"><title>Splendourlogs — Virtual Numbers</title>
+<meta name="theme-color" content="#10131d"><title>Splendourlogs</title>
 <style>
-:root{color-scheme:dark;--bg:#0c0f18;--panel:#151a27;--muted:#9ba5b8;--line:#293145;--gold:#f2bd62;--white:#f6f7fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Inter,system-ui,Arial,sans-serif}button,input{font:inherit}header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1160px)/2));position:sticky;top:0;background:#0c0f18ed;backdrop-filter:blur(12px);z-index:5}.brand{font-weight:800;font-size:20px;letter-spacing:-.6px}.brand span{color:var(--gold)}nav{display:flex;gap:24px;color:var(--muted)}a{color:inherit;text-decoration:none}.btn{border:0;border-radius:11px;padding:12px 18px;background:var(--gold);color:#17130c;font-weight:750;cursor:pointer}.btn.alt{background:#242c3e;color:var(--white);border:1px solid var(--line)}main{max-width:1160px;margin:auto;padding:64px 22px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center;padding:36px 0 68px}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px}h1{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-2.8px;margin:18px 0}p{color:var(--muted);line-height:1.7}.hero p{max-width:550px;font-size:17px}.hero-card,.panel,.service{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}.hero-card{box-shadow:0 25px 80px #0005}.balance{font-size:34px;font-weight:800;margin:8px 0 22px}.tag{display:inline-block;border:1px solid #39445b;border-radius:30px;padding:6px 10px;color:#cbd3e3;font-size:12px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:22px 0}.section-head h2{font-size:30px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{padding:20px}.flag{font-size:28px}.service h3{margin:14px 0 5px}.price{font-size:13px;color:var(--gold);margin:12px 0 18px}.service button{width:100%}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px}.features .panel{padding:20px}.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:18px;z-index:10}.modal.open{display:grid}.modal-box{width:min(430px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:25px}.modal-box input{width:100%;padding:13px;margin:8px 0 14px;background:#0e1320;border:1px solid var(--line);border-radius:10px;color:white}.close{float:right;background:none;border:0;color:white;font-size:23px;cursor:pointer}footer{border-top:1px solid var(--line);padding:28px 5%;text-align:center;color:var(--muted);font-size:13px}
-@media(max-width:760px){header{padding:0 18px}nav{display:none}main{padding:35px 18px}.hero{grid-template-columns:1fr;padding-top:20px}.grid,.features{grid-template-columns:1fr 1fr}.section-head{align-items:start;gap:10px;flex-direction:column}}
-@media(max-width:460px){.grid,.features{grid-template-columns:1fr}h1{letter-spacing:-1.8px}}
-.admin-preview{margin-top:52px}.admin-tools{display:grid;grid-template-columns:1fr 1fr;gap:16px}.admin-tools input,.admin-tools select,.admin-tools textarea{width:100%;padding:12px;margin:7px 0 13px;background:#0e1320;border:1px solid var(--line);border-radius:10px;color:white}.admin-tools label{font-size:13px;color:#cbd3e3}.inventory{width:100%;border-collapse:collapse;margin-top:12px}.inventory th,.inventory td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);font-size:13px}.stock{color:var(--gold)}@media(max-width:650px){.admin-tools{grid-template-columns:1fr}.inventory th,.inventory td{font-size:12px;padding:9px 4px}}</style></head>
+:root{color-scheme:dark;--bg:#0c0f18;--panel:#151a27;--muted:#aab3c3;--line:#293145;--gold:#f2bd62;--white:#f6f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,Arial,sans-serif}header{padding:18px max(5%,calc((100% - 1050px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;font-size:20px}.brand span{color:var(--gold)}main{max-width:1050px;margin:auto;padding:35px 18px}.hero{padding:20px 0 35px}h1{font-size:clamp(36px,7vw,58px);line-height:1.05;margin:10px 0}h2{margin:0 0 14px}.muted,p{color:var(--muted);line-height:1.6}.gold{color:var(--gold)}.tag{font-size:12px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;font-weight:750}.btn{border:0;border-radius:10px;padding:12px 17px;background:var(--gold);color:#17130c;font-weight:750;cursor:pointer}.btn.secondary{background:#242c3e;color:white;border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.panel,.product{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.product{margin:0}.product h3{margin:8px 0}.price{color:var(--gold);font-weight:800}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:block;width:100%;max-width:420px;margin:10px 0}.field input{display:block;width:100%;margin-top:6px;padding:12px;border-radius:9px;border:1px solid var(--line);background:#0e1320;color:white}.hidden{display:none!important}.status{padding:10px;border-radius:9px;background:#20283a;color:#f5d59e;margin:12px 0}.history{border-collapse:collapse;width:100%}.history td,.history th{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line);font-size:13px}footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line);margin-top:40px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+</head>
 <body>
-<header><a class="brand" href="#">SPLENDOUR<span>LOGS</span></a><nav><a href="#services">Services</a><a href="#how">How it works</a></nav><button class="btn" onclick="openModal()">Sign in</button></header>
+<header><div class="brand">SPLENDOUR<span>LOGS</span></div><div class="row"><span id="user-label" class="muted"></span><button id="auth-open" class="btn">Sign in / Register</button><button id="sign-out" class="btn secondary hidden">Sign out</button></div></header>
 <main>
-<section class="hero"><div><div class="eyebrow">Virtual numbers made simple</div><h1>Receive SMS.<br><span style="color:var(--gold)">Stay connected.</span></h1><p>Get virtual phone numbers for online verification across popular apps and services. A simple place to manage your numbers and messages.</p><button class="btn" onclick="openModal()">Get started</button> <a class="tag" href="#services">Explore services ↓</a></div>
-<div class="hero-card"><div class="tag">CUSTOMER DASHBOARD PREVIEW</div><p>Wallet balance</p><div class="balance">₦0.00</div><div style="display:flex;gap:10px"><button class="btn" onclick="openModal()">Add funds</button><button class="btn alt" onclick="openModal()">My orders</button></div><p style="font-size:12px;margin-bottom:0">Your account dashboard will appear after sign in.</p></div></section>
-<section id="services"><div class="section-head"><div><div class="eyebrow">Choose a service</div><h2>Popular services</h2></div><span class="tag">Demo catalogue</span></div><div class="grid">
-<article class="service"><div class="flag">🇺🇸</div><h3>United States</h3><p>USA virtual number</p><div class="price">Price shown after live supplier connection</div><button class="btn" onclick="openModal()">Buy number</button></article><article class="service"><div class="flag">🇬🇧</div><h3>United Kingdom</h3><p>UK virtual number</p><div class="price">Price shown after live supplier connection</div><button class="btn" onclick="openModal()">Buy number</button></article><article class="service"><div class="flag">🇨🇦</div><h3>Canada</h3><p>Canada virtual number</p><div class="price">Price shown after live supplier connection</div><button class="btn" onclick="openModal()">Buy number</button></article><article class="service"><div class="flag">🇳🇬</div><h3>Nigeria</h3><p>Nigeria virtual number</p><div class="price">Price shown after live supplier connection</div><button class="btn" onclick="openModal()">Buy number</button></article><article class="service"><div class="flag">✈️</div><h3>Telegram</h3><p>Verification service</p><div class="price">Price shown after live supplier connection</div><button class="btn" onclick="openModal()">Buy number</button></article><article class="service"><div class="flag">◎</div><h3>WhatsApp</h3><p>Verification service</p><div class="price">Price shown after live supplier connection</div><button class="btn" onclick="openModal()">Buy number</button></article>
-</div></section>
-
-<section class="admin-preview" id="admin-preview">
- <div class="section-head"><div><div class="eyebrow">Store management</div><h2>Admin tools preview</h2></div><span class="tag">Interface preview</span></div>
- <div class="admin-tools">
-  <div class="panel"><h3>Add a product or service</h3><p>Create new catalogue listings whenever you add another country, app or service.</p>
-   <label>Product / service name</label><input placeholder="e.g. Instagram verification">
-   <label>Country</label><input placeholder="e.g. United States">
-   <label>Supplier service code</label><input placeholder="Provider code (when available)">
-   <label>Price (NGN)</label><input type="number" min="0" placeholder="0">
-   <label>Availability</label><select><option>Out of stock</option><option>Available</option><option>Temporarily unavailable</option></select>
-   <button class="btn" style="width:100%" onclick="alert('Product management will save to your database after the admin dashboard is connected.')">Add product</button>
-  </div>
-  <div class="panel"><h3>Manage your catalogue</h3><p>Change prices, edit details, hide listings or update stock status.</p>
-   <table class="inventory"><thead><tr><th>Listing</th><th>Price</th><th>Status</th></tr></thead><tbody>
-    <tr><td>USA number</td><td>Set price</td><td class="stock">Out of stock</td></tr>
-    <tr><td>UK number</td><td>Set price</td><td class="stock">Out of stock</td></tr>
-    <tr><td>Telegram</td><td>Set price</td><td class="stock">Out of stock</td></tr>
-   </tbody></table>
-   <p style="font-size:12px">Sample rows only. Live catalogue editing will be connected to the admin database.</p>
-  </div>
- </div>
-</section>\n<section class="features" id="how"><div class="panel"><div class="eyebrow">01</div><h3>Create an account</h3><p>Sign in to access your customer dashboard.</p></div><div class="panel"><div class="eyebrow">02</div><h3>Choose a number</h3><p>Select a country and service from the available catalogue.</p></div><div class="panel"><div class="eyebrow">03</div><h3>Receive your SMS</h3><p>Track your order and view incoming messages in one place.</p></div></section>
-</main><footer>© 2026 Splendourlogs. All rights reserved. <br>Preview website — live accounts, payments and SMS supplier integration are not yet enabled.</footer>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><div class="eyebrow">Welcome</div><h2>Customer sign in</h2><p>Account access will be enabled when authentication is connected.</p><label>Email address</label><input type="email" placeholder="you@example.com"><label>Password</label><input type="password" placeholder="Your password"><button class="btn" style="width:100%" onclick="alert('Sign-in is a preview. Authentication has not been connected yet.')">Continue</button></div></div>
-<script>function openModal(){document.getElementById('modal').classList.add('open')}function closeModal(){document.getElementById('modal').classList.remove('open')}</script>
+<section class="hero"><div class="tag">Welcome to Splendourlogs</div><h1>Simple services.<br><span class="gold">Clear pricing.</span></h1><p>Browse our available products and manage your account in one place.</p></section>
+<div id="notice" class="status">Connecting securely to the store…</div>
+<section id="auth-panel" class="panel hidden"><h2 id="auth-title">Sign in</h2><p class="muted">Use your email address to access your account.</p>
+<label class="field">Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label class="field">Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
+<div class="row"><button class="btn" id="auth-submit">Sign in</button><button class="btn secondary" id="toggle-auth">Create account</button></div></section>
+<section id="account" class="hidden">
+<div class="panel"><div class="tag">Your wallet</div><h2 id="balance" class="gold">₦0.00</h2><p class="muted">To fund your wallet, transfer to the store owner's Moniepoint account, then submit your transfer details below. Your balance changes only after the admin verifies and approves it.</p><p class="status">Moniepoint account details will be provided by the store owner before you transfer. Do not send money to an unverified account.</p>
+<h3>Submit a transfer</h3><label class="field">Amount in naira<input id="deposit-amount" type="number" min="1" step="1" placeholder="5000"></label><label class="field">Transfer reference<input id="deposit-reference" type="text" placeholder="Reference shown by your bank"></label><button class="btn" id="deposit-submit">Submit for approval</button></div>
+<div class="panel"><h2>Your deposit requests</h2><div id="requests" class="muted">Sign in to view requests.</div></div>
+</section>
+<section><div class="tag">Catalogue</div><h2>Our products</h2><div id="products" class="grid"><p class="muted">Loading products…</p></div></section>
+<section class="panel"><h2>Need help?</h2><p class="muted">Contact the store owner if you need help with an order or payment request.</p></section>
+</main>
+<footer>© 2026 Splendourlogs</footer>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const say = msg => { $('notice').textContent = msg; $('notice').classList.remove('hidden'); };
+ const money = n => '₦' + Number(n || 0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
+ let supabase, mode = 'signin';
+ if (!window.supabase || !window.SPLENDOURLOGS_SUPABASE_URL || !window.SPLENDOURLOGS_SUPABASE_ANON_KEY) { say('Store connection settings are missing. Please contact the store owner.'); return; }
+ supabase = window.supabase.createClient(window.SPLENDOURLOGS_SUPABASE_URL, window.SPLENDOURLOGS_SUPABASE_ANON_KEY);
+ function showAuth(){ $('auth-panel').classList.toggle('hidden'); $('email').focus(); }
+ $('auth-open').onclick = showAuth;
+ $('toggle-auth').onclick = () => { mode = mode === 'signin' ? 'signup' : 'signin'; $('auth-title').textContent = mode === 'signin' ? 'Sign in' : 'Create account'; $('auth-submit').textContent = mode === 'signin' ? 'Sign in' : 'Create account'; $('toggle-auth').textContent = mode === 'signin' ? 'Create account' : 'I already have an account'; };
+ $('auth-submit').onclick = async () => {
+   const email = $('email').value.trim(), password = $('password').value;
+   if (!email || password.length < 6) return say('Enter a valid email and a password of at least 6 characters.');
+   $('auth-submit').disabled = true;
+   const result = mode === 'signup' ? await supabase.auth.signUp({email,password}) : await supabase.auth.signInWithPassword({email,password});
+   $('auth-submit').disabled = false;
+   if (result.error) return say(result.error.message);
+   if (mode === 'signup' && !result.data.session) say('Account created. Check your email to confirm it, then sign in.');
+   else { $('auth-panel').classList.add('hidden'); say('You are signed in.'); await refresh(); }
+ };
+ $('sign-out').onclick = async () => { await supabase.auth.signOut(); await refresh(); say('You have signed out.'); };
+ async function loadProducts(){
+   const {data,error} = await supabase.from('products').select('id,name,category,description,price_ngn,stock_status,is_active').eq('is_active',true).order('created_at');
+   if (error) { $('products').innerHTML = '<p class="muted">The catalogue is being prepared. Please check again soon.</p>'; return; }
+   if (!data.length) { $('products').innerHTML = '<p class="muted">No products are listed yet.</p>'; return; }
+   $('products').innerHTML = data.map(p => '<article class="product"><div class="tag">'+escapeHtml(p.category || 'product')+'</div><h3>'+escapeHtml(p.name)+'</h3><p>'+escapeHtml(p.description || '')+'</p><div class="price">'+money(p.price_ngn)+'</div><p>'+ (p.stock_status === 'available' ? 'Available' : p.stock_status === 'out_of_stock' ? 'Out of stock' : 'Temporarily unavailable') +'</p><button class="btn secondary" disabled>Ordering not yet enabled</button></article>').join('');
+ }
+ function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ async function refresh(){
+   const {data:{session}} = await supabase.auth.getSession();
+   $('auth-open').classList.toggle('hidden',!!session); $('sign-out').classList.toggle('hidden',!session);
+   $('account').classList.toggle('hidden',!session); $('user-label').textContent = session ? session.user.email : '';
+   if (!session) return;
+   const [{data:balance,error:be},{data:requests,error:re}] = await Promise.all([
+     supabase.rpc('wallet_balance',{p_user_id:session.user.id}),
+     supabase.from('payment_requests').select('amount_ngn,payment_reference,status,created_at').order('created_at',{ascending:false}).limit(20)
+   ]);
+   $('balance').textContent = be ? 'Unavailable' : money(balance);
+   $('requests').innerHTML = re ? '<p>Could not load requests.</p>' : requests.length ? '<table class="history"><tr><th>Amount</th><th>Reference</th><th>Status</th></tr>'+requests.map(r=>'<tr><td>'+money(r.amount_ngn)+'</td><td>'+escapeHtml(r.payment_reference || '—')+'</td><td>'+escapeHtml(r.status)+'</td></tr>').join('')+'</table>' : '<p>No deposit requests yet.</p>';
+ }
+ $('deposit-submit').onclick = async () => {
+   const {data:{session}} = await supabase.auth.getSession();
+   if (!session) return say('Please sign in first.');
+   const amount = Number($('deposit-amount').value), reference = $('deposit-reference').value.trim();
+   if (!Number.isFinite(amount) || amount <= 0 || !reference) return say('Enter the amount and your bank transfer reference.');
+   $('deposit-submit').disabled = true;
+   const {error} = await supabase.from('payment_requests').insert({user_id:session.user.id,amount_ngn:amount,payment_reference:reference,status:'pending'});
+   $('deposit-submit').disabled = false;
+   if (error) return say(error.message);
+   $('deposit-amount').value=''; $('deposit-reference').value='';
+   say('Your payment request was submitted. Your wallet will update after the admin verifies the transfer.');
+   await refresh();
+ };
+ supabase.auth.onAuthStateChange(() => { setTimeout(refresh,0); });
+ (async()=>{await loadProducts();await refresh();say('Store connected. Sign in or create an account to access your wallet.');})();
+})();
+</script>
 </body></html>
