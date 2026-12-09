@@ -2,50 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Splendourlogs Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0d0e12;color:#f5f2eb;font:14px Arial,sans-serif}
-header{padding:20px;border-bottom:1px solid #30323b;font-size:21px;font-weight:bold}
+body{margin:0;background:#101116;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#191b22;font-size:22px;font-weight:bold}
 header span{color:#d7ad63}
-main{max-width:1200px;margin:auto;padding:18px}
-.card,.login,.nav{background:#171920;border:1px solid #30323b;border-radius:12px;padding:16px;margin-bottom:15px}
-.login{max-width:420px;margin:70px auto}
-input,textarea,select{width:100%;padding:11px;margin:5px 0 12px;background:#101117;color:white;border:1px solid #393b45;border-radius:7px}
+main{max-width:1100px;margin:auto;padding:16px}
+.card,.login,.nav{background:#1b1e26;border:1px solid #343741;border-radius:10px;padding:16px;margin-bottom:15px}
+.login{max-width:420px;margin:60px auto}
+input,textarea{width:100%;padding:12px;margin:6px 0 14px;background:#101116;color:white;border:1px solid #444;border-radius:6px}
 textarea{min-height:75px}
-button{background:#d7ad63;color:#17130c;border:0;border-radius:7px;padding:10px 14px;font-weight:bold;margin:3px;cursor:pointer}
-.secondary{background:#30323b;color:white}
-.danger{background:#693337;color:white}
-.hidden{display:none!important}
-.layout{display:grid;grid-template-columns:190px 1fr;gap:15px}
-.nav button{display:block;width:100%;text-align:left;background:transparent;color:white}
-.nav button.active{color:#d7ad63;background:#30303a}
-.page{display:none}.page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{background:#20232b;border-radius:8px;padding:14px}
-.stat strong{display:block;font-size:23px;margin-top:8px}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:10px;border-bottom:1px solid #30323b;font-size:12px;overflow-wrap:anywhere}
-th{color:#aaa}
-.tablewrap{overflow-x:auto}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 label{display:block;color:#ccc}
-.notice{padding:10px;background:#252832;border-radius:7px;margin:10px 0;white-space:pre-wrap}
-.error{background:#49282c}
+button{padding:11px 15px;background:#d7ad63;color:#171717;border:0;border-radius:6px;font-weight:bold;margin:3px;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#383c47;color:white}
+.danger{background:#713b40;color:white}
+.hidden{display:none!important}
+.layout{display:grid;grid-template-columns:180px 1fr;gap:15px}
+.nav button{display:block;width:100%;text-align:left;background:transparent;color:white}
+.nav button.active{background:#343741;color:#e6bd75}
+.page{display:none}
+.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#292d37;padding:15px;border-radius:8px}
+.stat strong{display:block;font-size:24px;margin-top:8px}
+.tablewrap{overflow-x:auto}
+table{width:100%;min-width:600px;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #393c45;text-align:left;font-size:12px}
+.notice{padding:12px;background:#303440;border-radius:6px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.error{background:#572d32}
 .muted{color:#aaa}
-@media(max-width:700px){.layout{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:1fr 1fr}.nav button{font-size:12px}.grid{grid-template-columns:1fr 1fr}}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header>SPLENDOUR<span>LOGS</span> <small class="muted">ADMIN</small></header>
+<header>SPLENDOUR<span>LOGS</span> ADMIN</header>
 <main>
+
 <section id="login" class="login">
-<h2>Admin sign in</h2>
-<label>Email</label><input id="email" type="email" placeholder="Admin email">
-<label>Password</label><input id="password" type="password" placeholder="Password">
-<button id="loginBtn">Sign in</button>
+<h2>Administrator Sign In</h2>
+<label>Email address</label>
+<input id="email" type="email" placeholder="Admin email">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn" type="button">Sign in</button>
 <div id="loginMsg" class="notice hidden"></div>
 </section>
 
@@ -62,8 +66,12 @@ label{display:block;color:#ccc}
 <button data-page="settings">Settings</button>
 <button id="logoutBtn" class="secondary">Sign out</button>
 </nav>
+
 <div>
-<div class="row"><h2 id="heading">Overview</h2><button id="refreshBtn" class="secondary">Refresh</button></div>
+<div class="row">
+<h2 id="heading">Overview</h2>
+<button id="refreshBtn" class="secondary">Refresh</button>
+</div>
 
 <section id="overview" class="page active">
 <div class="grid">
@@ -72,12 +80,15 @@ label{display:block;color:#ccc}
 <div class="stat">Orders<strong id="nOrders">—</strong></div>
 <div class="stat">Pending deposits<strong id="nDeposits">—</strong></div>
 </div>
-<div class="card"><h3>Store overview</h3><p class="muted">Manage services, orders, customers, deposits, reports and messages.</p><div id="connection" class="notice">Connected to admin dashboard.</div></div>
+<div class="card">
+<h3>Admin dashboard</h3>
+<p class="muted">Manage your services, customers, orders, deposits and reports.</p>
+</div>
 </section>
 
 <section id="services" class="page">
 <div class="card">
-<h3 id="formHeading">Add a service</h3>
+<h3 id="formHeading">Add service</h3>
 <form id="serviceForm">
 <input type="hidden" id="sid">
 <label>Service name</label><input id="sname" required>
@@ -85,43 +96,77 @@ label{display:block;color:#ccc}
 <label>Country code</label><input id="scode">
 <label>Provider service code</label><input id="sprovider">
 <label>Price (NGN)</label><input id="sprice" type="number" min="0" step="0.01" required>
-<label>Stock quantity</label><input id="sstock" type="number" min="0" step="1" value="0">
+<label>Stock quantity</label><input id="sstock" type="number" min="0" value="0">
 <label>Description</label><textarea id="sdescription"></textarea>
 <label>Admin note</label><textarea id="snote"></textarea>
-<button type="submit">Save service</button><button type="button" class="secondary" id="clearService">Clear</button>
+<button type="submit">Save service</button>
+<button type="button" class="secondary" id="clearService">Clear</button>
 </form>
 <div id="serviceMsg" class="notice hidden"></div>
 </div>
 <div class="card">
-<div class="row"><h3>Services catalogue</h3><input id="serviceSearch" placeholder="Search services" style="max-width:220px"></div>
-<div class="tablewrap"><table><thead><tr><th>Name</th><th>Country</th><th>Price</th><th>Stock</th><th>Provider code</th><th>Actions</th></tr></thead><tbody id="serviceRows"></tbody></table></div>
+<h3>Services catalogue</h3>
+<input id="serviceSearch" placeholder="Search services">
+<div class="tablewrap">
+<table>
+<thead><tr><th>Name</th><th>Country</th><th>Price</th><th>Stock</th><th>Provider code</th><th>Actions</th></tr></thead>
+<tbody id="serviceRows"></tbody>
+</table>
+</div>
 <div id="serviceError" class="notice hidden"></div>
 </div>
 </section>
 
 <section id="orders" class="page">
-<div class="card"><h3>Customer orders</h3><div class="tablewrap"><table><thead><tr><th>Order ID</th><th>Customer ID</th><th>Service ID</th><th>Phone</th><th>Amount</th><th>Status</th></tr></thead><tbody id="orderRows"></tbody></table></div><div id="orderError" class="notice hidden"></div></div>
+<div class="card"><h3>Orders</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Order ID</th><th>Customer ID</th><th>Service ID</th><th>Phone</th><th>Amount</th><th>Status</th></tr></thead>
+<tbody id="orderRows"></tbody>
+</table></div><div id="orderError" class="notice hidden"></div>
+</div>
 </section>
 
 <section id="customers" class="page">
-<div class="card"><h3>Customer accounts</h3><div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Wallet</th><th>Joined</th></tr></thead><tbody id="customerRows"></tbody></table></div><div id="customerError" class="notice hidden"></div></div>
+<div class="card"><h3>Customers</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Wallet</th><th>Joined</th></tr></thead>
+<tbody id="customerRows"></tbody>
+</table></div><div id="customerError" class="notice hidden"></div>
+</div>
 </section>
 
 <section id="deposits" class="page">
-<div class="card"><h3>Wallet deposit requests</h3><p class="muted">Verify each transfer before approving it.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Amount</th><th>Reference</th><th>Proof</th><th>Status/action</th></tr></thead><tbody id="depositRows"></tbody></table></div><div id="depositMsg" class="notice hidden"></div></div>
+<div class="card"><h3>Wallet deposits</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Date</th><th>Customer</th><th>Amount</th><th>Reference</th><th>Proof</th><th>Status</th></tr></thead>
+<tbody id="depositRows"></tbody>
+</table></div><div id="depositMsg" class="notice hidden"></div>
+</div>
 </section>
 
 <section id="reports" class="page">
-<div class="card"><h3>Customer reports</h3><div class="tablewrap"><table><thead><tr><th>Customer</th><th>Title</th><th>Page</th><th>Description</th><th>Status</th><th>Reply</th><th>Action</th></tr></thead><tbody id="reportRows"></tbody></table></div><div id="reportError" class="notice hidden"></div></div>
+<div class="card"><h3>Customer reports</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Customer</th><th>Title</th><th>Page</th><th>Description</th><th>Status</th><th>Reply</th><th>Action</th></tr></thead>
+<tbody id="reportRows"></tbody>
+</table></div><div id="reportError" class="notice hidden"></div>
+</div>
 </section>
 
 <section id="sms" class="page">
-<div class="card"><h3>Received SMS messages</h3><div class="tablewrap"><table><thead><tr><th>Order ID</th><th>Sender</th><th>Message</th><th>Received</th></tr></thead><tbody id="smsRows"></tbody></table></div><div id="smsError" class="notice hidden"></div></div>
+<div class="card"><h3>SMS messages</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Order ID</th><th>Sender</th><th>Message</th><th>Received</th></tr></thead>
+<tbody id="smsRows"></tbody>
+</table></div><div id="smsError" class="notice hidden"></div>
+</div>
 </section>
 
 <section id="settings" class="page">
-<div class="card"><h3>Administrator account</h3><p id="adminEmail" class="muted"></p><p class="muted">Access is checked using the admin_users table.</p></div>
-<div class="card"><h3>API connection</h3><p class="muted">The number supplier API has not yet been connected. Supplier credentials must be stored securely, not in this public HTML file.</p></div>
+<div class="card"><h3>Admin account</h3><p id="adminEmail"></p></div>
+<div class="card"><h3>Number supplier API</h3>
+<p class="muted">The supplier API has not yet been connected. API credentials must be kept securely on the server, not in this public HTML file.</p>
+</div>
 </section>
 </div>
 </div>
@@ -129,60 +174,116 @@ label{display:block;color:#ccc}
 </main>
 
 <script>
-const SUPABASE_URL='https://unokdjskbsknthxpnxta.supabase.co';
-const KEY='sb_publishable_-PzxbZKVNbNPXdac9XHO6A_l-eNs2fl';
-const db=window.supabase.createClient(SUPABASE_URL,KEY);
-const $=id=>document.getElementById(id);
-let services=[];
+(function(){
 
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function money(v){return '₦'+Number(v||0).toLocaleString('en-NG',{minimumFractionDigits:2})}
-function notice(id,t,error=false){$(id).textContent=t;$(id).classList.remove('hidden');$(id).classList.toggle('error',error)}
-function date(v){return v?new Date(v).toLocaleString():'—'}
+const SUPABASE_URL = 'https://unokdjskbsknthxpnxta.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_-PzxbZKVNbNPXdac9XHO6A_l-eNs2fl';
 
-async function checkAdmin(){
- const {data:{user},error}=await db.auth.getUser();
- if(error)throw error;
- if(!user)return false;
- const result=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
- if(result.error)throw result.error;
- if(result.data)$('adminEmail').textContent=user.email;
- return !!result.data;
+const $ = id => document.getElementById(id);
+let db;
+let services = [];
+
+function show(id,message,isError){
+ const el=$(id);
+ el.textContent=message;
+ el.classList.remove('hidden');
+ el.classList.toggle('error',!!isError);
 }
 
-async function start(){
- const allowed=await checkAdmin();
- if(!allowed)throw new Error('This account is not registered in admin_users.');
- $('login').classList.add('hidden');
- $('dashboard').classList.remove('hidden');
- await loadOverview();
+function esc(v){
+ return String(v??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
 }
 
-$('loginBtn').onclick=async()=>{
- $('loginBtn').disabled=true;
+function money(v){
+ return '₦'+Number(v||0).toLocaleString('en-NG',{minimumFractionDigits:2});
+}
+
+function date(v){
+ return v?new Date(v).toLocaleString():'—';
+}
+
+function init(){
+ if(!window.supabase){
+  show('loginMsg','Connection library failed to load. Please refresh the page and try again.',true);
+  return false;
+ }
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ return true;
+}
+
+async function signIn(){
+ const button=$('loginBtn');
+ const email=$('email').value.trim();
+ const password=$('password').value;
+
+ if(!email||!password){
+  show('loginMsg','Enter your email and password.',true);
+  return;
+ }
+
+ if(!db&&!init())return;
+
+ button.disabled=true;
+ button.textContent='Signing in...';
+
  try{
-  const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
-  if(error)throw error;
-  await start();
- }catch(e){notice('loginMsg',e.message,true)}
- finally{$('loginBtn').disabled=false}
-};
+  const result=await db.auth.signInWithPassword({email,password});
+  if(result.error)throw result.error;
 
-$('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
+  const user=result.data.user;
+  const admin=await db.from('admin_users')
+   .select('user_id')
+   .eq('user_id',user.id)
+   .maybeSingle();
 
-const pageNames={overview:'Overview',services:'Services',orders:'Orders',customers:'Customers',deposits:'Wallet deposits',reports:'Customer reports',sms:'SMS messages',settings:'Settings'};
+  if(admin.error)throw admin.error;
+  if(!admin.data)throw new Error('This account is not registered as an administrator.');
 
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=async()=>{
- document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));
- document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));
- $('heading').textContent=pageNames[b.dataset.page];
- await loadPage(b.dataset.page);
+  $('adminEmail').textContent=user.email;
+  $('login').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  await loadOverview();
+
+ }catch(error){
+  show('loginMsg',error.message||'Sign in failed.',true);
+ }finally{
+  button.disabled=false;
+  button.textContent='Sign in';
+ }
+}
+
+$('loginBtn').addEventListener('click',signIn);
+
+$('password').addEventListener('keydown',e=>{
+ if(e.key==='Enter')signIn();
 });
 
-$('refreshBtn').onclick=async()=>{
- const active=document.querySelector('.page.active');
- if(active)await loadPage(active.id);
+$('logoutBtn').addEventListener('click',async()=>{
+ if(db)await db.auth.signOut();
+ location.reload();
+});
+
+const names={
+ overview:'Overview',services:'Services',orders:'Orders',
+ customers:'Customers',deposits:'Wallet deposits',
+ reports:'Customer reports',sms:'SMS messages',settings:'Settings'
 };
+
+document.querySelectorAll('[data-page]').forEach(button=>{
+ button.addEventListener('click',async()=>{
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b===button));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===button.dataset.page));
+  $('heading').textContent=names[button.dataset.page];
+  await loadPage(button.dataset.page);
+ });
+});
+
+$('refreshBtn').addEventListener('click',()=>{
+ const active=document.querySelector('.page.active');
+ if(active)loadPage(active.id);
+});
 
 async function loadPage(page){
  try{
@@ -194,8 +295,12 @@ async function loadPage(page){
   if(page==='reports')await loadReports();
   if(page==='sms')await loadSms();
  }catch(e){
-  const target={services:'serviceError',orders:'orderError',customers:'customerError',deposits:'depositMsg',reports:'reportError',sms:'smsError'}[page]||'connection';
-  notice(target,'Database error: '+e.message,true);
+  const ids={
+   services:'serviceError',orders:'orderError',
+   customers:'customerError',deposits:'depositMsg',
+   reports:'reportError',sms:'smsError'
+  };
+  show(ids[page]||'connection','Database error: '+e.message,true);
  }
 }
 
@@ -206,7 +311,8 @@ async function loadOverview(){
   db.from('number_orders').select('id',{count:'exact',head:true}),
   db.from('payment_requests').select('id',{count:'exact',head:true}).eq('status','pending')
  ]);
- const bad=r.find(x=>x.error);if(bad)throw bad.error;
+ const bad=r.find(x=>x.error);
+ if(bad)throw bad.error;
  $('nServices').textContent=r[0].count??0;
  $('nCustomers').textContent=r[1].count??0;
  $('nOrders').textContent=r[2].count??0;
@@ -214,7 +320,9 @@ async function loadOverview(){
 }
 
 async function loadServices(){
- const {data,error}=await db.from('services').select('id,name,country_name,country_code,provider_service_cr,description,price_ngn,stock_quantity,admin_note').order('name');
+ const {data,error}=await db.from('services')
+ .select('id,name,country_name,country_code,provider_service_cr,description,price_ngn,stock_quantity,admin_note')
+ .order('name');
  if(error)throw error;
  services=data||[];
  renderServices();
@@ -222,34 +330,54 @@ async function loadServices(){
 
 function renderServices(){
  const q=$('serviceSearch').value.toLowerCase();
- const list=services.filter(s=>(s.name||'').toLowerCase().includes(q)||(s.country_name||'').toLowerCase().includes(q));
- $('serviceRows').innerHTML=list.length?list.map(s=>`<tr>
- <td>${esc(s.name)}</td><td>${esc(s.country_name)} (${esc(s.country_code)})</td>
- <td>${money(s.price_ngn)}</td><td>${esc(s.stock_quantity)}</td>
+ const rows=services.filter(s=>
+  (s.name||'').toLowerCase().includes(q)||
+  (s.country_name||'').toLowerCase().includes(q)
+ );
+ $('serviceRows').innerHTML=rows.length?rows.map(s=>`
+ <tr>
+ <td>${esc(s.name)}</td>
+ <td>${esc(s.country_name)} (${esc(s.country_code)})</td>
+ <td>${money(s.price_ngn)}</td>
+ <td>${esc(s.stock_quantity)}</td>
  <td>${esc(s.provider_service_cr)}</td>
- <td><button data-edit="${esc(s.id)}">Edit</button><button class="danger" data-delete="${esc(s.id)}">Delete</button></td></tr>`).join(''):'<tr><td colspan="6">No services found. Add a service using the form above.</td></tr>';
- document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editService(b.dataset.edit));
- document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteService(b.dataset.delete));
+ <td><button data-edit="${esc(s.id)}">Edit</button>
+ <button class="danger" data-delete="${esc(s.id)}">Delete</button></td>
+ </tr>`).join(''):'<tr><td colspan="6">No services found.</td></tr>';
+
+ document.querySelectorAll('[data-edit]').forEach(b=>
+  b.addEventListener('click',()=>editService(b.dataset.edit))
+ );
+ document.querySelectorAll('[data-delete]').forEach(b=>
+  b.addEventListener('click',()=>deleteService(b.dataset.delete))
+ );
 }
 
-$('serviceSearch').oninput=renderServices;
+$('serviceSearch').addEventListener('input',renderServices);
 
 function editService(id){
- const s=services.find(x=>x.id===id);if(!s)return;
- $('sid').value=s.id;$('sname').value=s.name||'';
- $('scountry').value=s.country_name||'';$('scode').value=s.country_code||'';
+ const s=services.find(x=>x.id===id);
+ if(!s)return;
+ $('sid').value=s.id;
+ $('sname').value=s.name||'';
+ $('scountry').value=s.country_name||'';
+ $('scode').value=s.country_code||'';
  $('sprovider').value=s.provider_service_cr||'';
- $('sprice').value=s.price_ngn??'';$('sstock').value=s.stock_quantity??0;
- $('sdescription').value=s.description||'';$('snote').value=s.admin_note||'';
+ $('sprice').value=s.price_ngn??'';
+ $('sstock').value=s.stock_quantity??0;
+ $('sdescription').value=s.description||'';
+ $('snote').value=s.admin_note||'';
  $('formHeading').textContent='Edit service';
  window.scrollTo(0,0);
 }
 
-$('clearService').onclick=()=>{
- $('serviceForm').reset();$('sid').value='';$('formHeading').textContent='Add a service';
-};
+$('clearService').addEventListener('click',()=>{
+ $('serviceForm').reset();
+ $('sid').value='';
+ $('formHeading').textContent='Add service';
+});
 
-$('serviceForm').onsubmit=async e=>{
+$('serviceForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const id=$('sid').value;
  const record={
@@ -263,75 +391,111 @@ $('serviceForm').onsubmit=async e=>{
   admin_note:$('snote').value.trim()
  };
  try{
-  const result=id?await db.from('services').update(record).eq('id',id):await db.from('services').insert(record);
+  const result=id
+   ?await db.from('services').update(record).eq('id',id)
+   :await db.from('services').insert(record);
   if(result.error)throw result.error;
-  notice('serviceMsg',id?'Service updated.':'Service added.');
-  $('serviceForm').reset();$('sid').value='';$('formHeading').textContent='Add a service';
-  await loadServices();await loadOverview();
- }catch(e){notice('serviceMsg',e.message,true)}
-};
+  show('serviceMsg',id?'Service updated.':'Service added.');
+  $('serviceForm').reset();
+  $('sid').value='';
+  $('formHeading').textContent='Add service';
+  await loadServices();
+  await loadOverview();
+ }catch(e){show('serviceMsg',e.message,true)}
+});
 
 async function deleteService(id){
  if(!confirm('Delete this service?'))return;
  const {error}=await db.from('services').delete().eq('id',id);
- if(error){notice('serviceError',error.message,true);return}
- await loadServices();await loadOverview();
+ if(error){show('serviceError',error.message,true);return}
+ await loadServices();
+ await loadOverview();
 }
 
 async function loadOrders(){
- const {data,error}=await db.from('number_orders').select('id,user_id,service_id,phone_number,amount_ngn,status').order('id',{ascending:false});
+ const {data,error}=await db.from('number_orders')
+ .select('id,user_id,service_id,phone_number,amount_ngn,status');
  if(error)throw error;
- $('orderRows').innerHTML=(data||[]).map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.user_id)}</td><td>${esc(x.service_id)}</td><td>${esc(x.phone_number)}</td><td>${money(x.amount_ngn)}</td><td>${esc(x.status)}</td></tr>`).join('')||'<tr><td colspan="6">No orders found.</td></tr>';
+ $('orderRows').innerHTML=(data||[]).map(x=>`
+ <tr><td>${esc(x.id)}</td><td>${esc(x.user_id)}</td>
+ <td>${esc(x.service_id)}</td><td>${esc(x.phone_number)}</td>
+ <td>${money(x.amount_ngn)}</td><td>${esc(x.status)}</td></tr>`
+ ).join('')||'<tr><td colspan="6">No orders found.</td></tr>';
 }
 
 async function loadCustomers(){
- const {data,error}=await db.from('profiles').select('id,email,display_name,role,wallet_balance,created_at').order('created_at',{ascending:false});
+ const {data,error}=await db.from('profiles')
+ .select('id,email,display_name,role,wallet_balance,created_at')
+ .order('created_at',{ascending:false});
  if(error)throw error;
- $('customerRows').innerHTML=(data||[]).map(x=>`<tr><td>${esc(x.display_name)}</td><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td>${money(x.wallet_balance)}</td><td>${date(x.created_at)}</td></tr>`).join('')||'<tr><td colspan="5">No customers found.</td></tr>';
+ $('customerRows').innerHTML=(data||[]).map(x=>`
+ <tr><td>${esc(x.display_name)}</td><td>${esc(x.email)}</td>
+ <td>${esc(x.role)}</td><td>${money(x.wallet_balance)}</td>
+ <td>${date(x.created_at)}</td></tr>`
+ ).join('')||'<tr><td colspan="5">No customers found.</td></tr>';
 }
 
 async function loadDeposits(){
  const {data,error}=await db.rpc('admin_get_deposits');
  if(error)throw error;
- $('depositRows').innerHTML=(data||[]).map(x=>`<tr>
- <td>${date(x.created_at)}</td><td>${esc(x.user_id)}</td><td>${money(x.amount_ngn)}</td>
- <td>${esc(x.payment_reference)}</td>
- <td>${x.proof_url?`<a href="${esc(x.proof_url)}" target="_blank" rel="noopener">View proof</a>`:'—'}</td>
- <td>${esc(x.status)} ${x.status==='pending'?`<button data-approve="${esc(x.id)}">Approve</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6">No deposit requests found.</td></tr>';
- document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>approveDeposit(b.dataset.approve));
+ $('depositRows').innerHTML=(data||[]).map(x=>`
+ <tr><td>${date(x.created_at)}</td><td>${esc(x.user_id)}</td>
+ <td>${money(x.amount_ngn)}</td><td>${esc(x.payment_reference)}</td>
+ <td>${x.proof_url?`<a href="${esc(x.proof_url)}" target="_blank">View proof</a>`:'—'}</td>
+ <td>${esc(x.status)} ${x.status==='pending'?`<button data-approve="${esc(x.id)}">Approve</button>`:''}</td></tr>`
+ ).join('')||'<tr><td colspan="6">No deposits found.</td></tr>';
+
+ document.querySelectorAll('[data-approve]').forEach(b=>
+  b.addEventListener('click',()=>approveDeposit(b.dataset.approve))
+ );
 }
 
 async function approveDeposit(id){
- if(!confirm('Have you verified the transfer and want to approve this deposit?'))return;
+ if(!confirm('Have you verified this transfer? Approve the deposit?'))return;
  const {error}=await db.rpc('admin_approve_deposit',{p_request_id:id});
- if(error){notice('depositMsg',error.message,true);return}
- notice('depositMsg','Deposit approved.');
- await loadDeposits();await loadOverview();
+ if(error){show('depositMsg',error.message,true);return}
+ show('depositMsg','Deposit approved.');
+ await loadDeposits();
+ await loadOverview();
 }
 
 async function loadReports(){
- const {data,error}=await db.from('issue_reports').select('id,reported_by,title,description,page_or_feature,status,admin_reply').order('id',{ascending:false});
+ const {data,error}=await db.from('issue_reports')
+ .select('id,reported_by,title,description,page_or_feature,status,admin_reply');
  if(error)throw error;
- $('reportRows').innerHTML=(data||[]).map(x=>`<tr>
- <td>${esc(x.reported_by)}</td><td>${esc(x.title)}</td><td>${esc(x.page_or_feature)}</td>
- <td>${esc(x.description)}</td><td>${esc(x.status)}</td>
+ $('reportRows').innerHTML=(data||[]).map(x=>`
+ <tr><td>${esc(x.reported_by)}</td><td>${esc(x.title)}</td>
+ <td>${esc(x.page_or_feature)}</td><td>${esc(x.description)}</td>
+ <td>${esc(x.status)}</td>
  <td><textarea id="reply-${esc(x.id)}">${esc(x.admin_reply)}</textarea></td>
- <td><button data-reply="${esc(x.id)}">Save reply</button></td></tr>`).join('')||'<tr><td colspan="7">No customer reports found.</td></tr>';
- document.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>saveReply(b.dataset.reply));
+ <td><button data-reply="${esc(x.id)}">Save reply</button></td></tr>`
+ ).join('')||'<tr><td colspan="7">No reports found.</td></tr>';
+
+ document.querySelectorAll('[data-reply]').forEach(b=>
+  b.addEventListener('click',()=>saveReply(b.dataset.reply))
+ );
 }
 
 async function saveReply(id){
- const reply=$('reply-'+id).value;
- const {error}=await db.from('issue_reports').update({admin_reply:reply,status:'answered'}).eq('id',id);
- if(error){notice('reportError',error.message,true);return}
- notice('reportError','Reply saved.');
+ const {error}=await db.from('issue_reports')
+ .update({admin_reply:$('reply-'+id).value,status:'answered'})
+ .eq('id',id);
+ if(error){show('reportError',error.message,true);return}
+ show('reportError','Reply saved.');
 }
 
 async function loadSms(){
- const {data,error}=await db.from('sms_messages').select('id,order_id,message_text,sender,received_at').order('received_at',{ascending:false});
+ const {data,error}=await db.from('sms_messages')
+ .select('id,order_id,message_text,sender,received_at')
+ .order('received_at',{ascending:false});
  if(error)throw error;
- $('smsRows').innerHTML=(data||[]).map(x=>`<tr><td>${esc(x.order_id)}</td><td>${esc(x.sender)}</td><td>${esc(x.message_text)}</td><td>${date(x.received_at)}</td></tr>`).join('')||'<tr><td colspan="4">No SMS messages found.</td></tr>';
+ $('smsRows').innerHTML=(data||[]).map(x=>`
+ <tr><td>${esc(x.order_id)}</td><td>${esc(x.sender)}</td>
+ <td>${esc(x.message_text)}</td><td>${date(x.received_at)}</td></tr>`
+ ).join('')||'<tr><td colspan="4">No SMS messages found.</td></tr>';
 }
+
+})();
 </script>
 </body>
 </html>
